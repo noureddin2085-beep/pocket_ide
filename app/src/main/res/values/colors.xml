@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="accent">#26A69A</color>
+    <color name="editor_bg">#1E1E2E</color>
+    <color name="editor_text">#CDD6F4</color>
+    <color name="editor_gutter">#6C7086</color>
+    <color name="terminal_bg">#0D1117</color>
+    <color name="terminal_text">#58A6FF</color>
+    <color name="syntax_keyword">#CBA6F7</color>
+    <color name="syntax_string">#A6E3A1</color>
+    <color name="syntax_comment">#6C7086</color>
+    <color name="syntax_number">#FAB387</color>
+    <color name="syntax_annotation">#F9E2AF</color>
+    <color name="syntax_tag">#89B4FA</color>
+</resources>
