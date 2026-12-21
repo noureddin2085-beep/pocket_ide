@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketIDE</string>
+    <string name="projects">Projects</string>
+    <string name="new_project">New Project</string>
+    <string name="terminal">Terminal</string>
+    <string name="apk_inspector">APK Inspector</string>
+    <string name="toggle_theme">Toggle Theme</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="pick_apk">Select APK File</string>
+    <string name="run">Run</string>
+    <string name="clear">Clear</string>
+    <string name="new_file">New File</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+    <string name="hint_command">Enter shell command (e.g. ls -la)</string>
+    <string name="no_projects">No projects yet. Tap + to create one from a template.</string>
+</resources>
