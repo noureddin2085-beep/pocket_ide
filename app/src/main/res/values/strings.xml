@@ -5,9 +5,12 @@
     <string name="new_project">New Project</string>
     <string name="terminal">Terminal</string>
     <string name="apk_inspector">APK Inspector</string>
-    <string name="export_zip">Download ZIP</string>
+    <string name="import_zip">Import ZIP</string>
+    <string name="export_zip">Export ZIP</string>
     <string name="zip_saved">ZIP file saved successfully</string>
     <string name="zip_error">Failed to create ZIP file</string>
+    <string name="zip_imported">ZIP imported successfully</string>
+    <string name="zip_import_error">Failed to import ZIP file</string>
     <string name="zip_empty">No project files to export</string>
     <string name="toggle_theme">Toggle Theme</string>
     <string name="save">Save</string>
@@ -20,5 +23,5 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="hint_command">Enter shell command (e.g. ls -la)</string>
-    <string name="no_projects">No projects yet. Tap + to create one from a template.</string>
+    <string name="no_projects">No projects yet. Tap + to create one or Import ZIP.</string>
 </resources>
