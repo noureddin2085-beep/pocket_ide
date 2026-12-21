@@ -29,6 +29,8 @@ object ZipExporter {
                         fileCount++
                     }
                 }
+            } else {
+                Unit
             }
         }
         return fileCount
