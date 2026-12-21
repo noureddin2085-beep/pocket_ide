@@ -5,9 +5,12 @@
     <string name="new_project">مشروع جديد</string>
     <string name="terminal">الطرفية</string>
     <string name="apk_inspector">فاحص APK</string>
-    <string name="export_zip">تحميل ZIP</string>
+    <string name="import_zip">استيراد ZIP</string>
+    <string name="export_zip">تصدير ZIP</string>
     <string name="zip_saved">تم حفظ ملف ZIP بنجاح</string>
     <string name="zip_error">فشل إنشاء ملف ZIP</string>
+    <string name="zip_imported">تم استيراد ملف ZIP بنجاح</string>
+    <string name="zip_import_error">فشل استيراد ملف ZIP</string>
     <string name="zip_empty">لا توجد ملفات لتصديرها</string>
     <string name="toggle_theme">تبديل المظهر</string>
     <string name="save">حفظ</string>
@@ -20,5 +23,5 @@
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
     <string name="hint_command">أدخل أمر shell (مثال: ls -la)</string>
-    <string name="no_projects">لا توجد مشاريع بعد. اضغط + لإنشاء مشروع من قالب.</string>
+    <string name="no_projects">لا توجد مشاريع بعد. اضغط + لإنشاء مشروع أو استورد ملف ZIP.</string>
 </resources>
