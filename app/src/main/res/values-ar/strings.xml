@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketIDE</string>
+    <string name="projects">المشاريع</string>
+    <string name="new_project">مشروع جديد</string>
+    <string name="terminal">الطرفية</string>
+    <string name="apk_inspector">فاحص APK</string>
+    <string name="toggle_theme">تبديل المظهر</string>
+    <string name="save">حفظ</string>
+    <string name="saved">تم الحفظ</string>
+    <string name="pick_apk">اختر ملف APK</string>
+    <string name="run">تشغيل</string>
+    <string name="clear">مسح</string>
+    <string name="new_file">ملف جديد</string>
+    <string name="create">إنشاء</string>
+    <string name="cancel">إلغاء</string>
+    <string name="hint_command">أدخل أمر shell (مثال: ls -la)</string>
+    <string name="no_projects">لا توجد مشاريع بعد. اضغط + لإنشاء مشروع من قالب.</string>
+</resources>
