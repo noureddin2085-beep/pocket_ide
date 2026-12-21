@@ -5,11 +5,16 @@ import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.pocketide.app.databinding.ActivityMainBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -18,6 +23,33 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: FileAdapter
     private lateinit var rootProjectsDir: File
     private var currentDir: File? = null
+    private var pendingZipSource: File? = null
+
+    private val createZipLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri ->
+        val source = pendingZipSource ?: return@registerForActivityResult
+        if (uri == null) return@registerForActivityResult
+
+        lifecycleScope.launch {
+            try {
+                val count = withContext(Dispatchers.IO) {
+                    ZipExporter.exportToUri(this@MainActivity, source, uri)
+                }
+                Toast.makeText(
+                    this@MainActivity,
+                    "${getString(R.string.zip_saved)} ($count files)",
+                    Toast.LENGTH_LONG
+                ).show()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "${getString(R.string.zip_error)}: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +61,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                R.id.action_export_zip -> {
+                    startExportZip(currentDir ?: rootProjectsDir)
+                    true
+                }
                 R.id.action_terminal -> {
                     openTerminal()
                     true
@@ -55,6 +91,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnOpenInspector.setOnClickListener {
             startActivity(Intent(this, ApkInspectorActivity::class.java))
         }
+        binding.btnExportZip.setOnClickListener {
+            startExportZip(currentDir ?: rootProjectsDir)
+        }
 
         adapter = FileAdapter(
             items = emptyList(),
@@ -69,12 +108,17 @@ class MainActivity : AppCompatActivity() {
                 }
             },
             onLongClick = { file ->
+                val options = arrayOf(getString(R.string.export_zip), getString(R.string.delete))
                 AlertDialog.Builder(this)
                     .setTitle(file.name)
-                    .setMessage("Delete this item?")
-                    .setPositiveButton("Delete") { _, _ ->
-                        file.deleteRecursively()
-                        refreshFiles()
+                    .setItems(options) { _, which ->
+                        when (which) {
+                            0 -> startExportZip(file)
+                            1 -> {
+                                file.deleteRecursively()
+                                refreshFiles()
+                            }
+                        }
                     }
                     .setNegativeButton(R.string.cancel, null)
                     .show()
@@ -109,6 +153,21 @@ class MainActivity : AppCompatActivity() {
         } else {
             super.onBackPressed()
         }
+    }
+
+    private fun startExportZip(target: File) {
+        val hasFiles = if (target.isFile) true else target.walkTopDown().any { it.isFile }
+        if (!hasFiles) {
+            Toast.makeText(this, R.string.zip_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        pendingZipSource = target
+        val suggestedName = if (target == rootProjectsDir) {
+            "PocketIDE_All_Projects.zip"
+        } else {
+            "${target.name}.zip"
+        }
+        createZipLauncher.launch(suggestedName)
     }
 
     private fun refreshFiles() {
