@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="10dp">
+            android:layout_marginBottom="8dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenTerminal"
@@ -47,6 +47,15 @@
                 android:layout_marginStart="6dp"
                 android:text="@string/apk_inspector" />
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExportZip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="@string/export_zip"
+            app:icon="@android:drawable/stat_sys_download"
+            app:iconGravity="textStart" />
 
         <TextView
             android:id="@+id/tvPath"
