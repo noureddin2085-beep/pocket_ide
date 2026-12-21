@@ -2,9 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_export_zip"
+        android:title="@string/export_zip"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/action_terminal"
         android:title="@string/terminal"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_apk_inspector"
         android:title="@string/apk_inspector"
