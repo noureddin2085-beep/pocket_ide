@@ -25,6 +25,32 @@ class MainActivity : AppCompatActivity() {
     private var currentDir: File? = null
     private var pendingZipSource: File? = null
 
+    private val importZipLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) {
+                    ZipImporter.importFromUri(this@MainActivity, uri, rootProjectsDir)
+                }
+                currentDir = result.targetDir
+                refreshFiles()
+                Toast.makeText(
+                    this@MainActivity,
+                    "${getString(R.string.zip_imported)} (${result.fileCount} files)",
+                    Toast.LENGTH_LONG
+                ).show()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "${getString(R.string.zip_import_error)}: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
     private val createZipLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri ->
@@ -61,6 +87,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                R.id.action_import_zip -> {
+                    startImportZip()
+                    true
+                }
                 R.id.action_export_zip -> {
                     startExportZip(currentDir ?: rootProjectsDir)
                     true
@@ -91,6 +121,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnOpenInspector.setOnClickListener {
             startActivity(Intent(this, ApkInspectorActivity::class.java))
         }
+        binding.btnImportZip.setOnClickListener { startImportZip() }
         binding.btnExportZip.setOnClickListener {
             startExportZip(currentDir ?: rootProjectsDir)
         }
@@ -153,6 +184,12 @@ class MainActivity : AppCompatActivity() {
         } else {
             super.onBackPressed()
         }
+    }
+
+    private fun startImportZip() {
+        importZipLauncher.launch(
+            arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")
+        )
     }
 
     private fun startExportZip(target: File) {
